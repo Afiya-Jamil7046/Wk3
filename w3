@@ -1,17 +1,11 @@
-public class NumberClassifier {
-    static void classifyNumber(int number) {
-        if (number > 0) {
-            System.out.println("Positive");
-        } else if (number < 0) {
-            System.out.println("Negative");
-        } else {
-            System.out.println("Zero");
+public class PrintNumbers {
+    static void printNumbersUpToN(int n) {
+        for (int i = 1; i <= n; i++) {
+            System.out.println(i);
         }
     }
 
     public static void main(String[] args) {
-        classifyNumber(15);
-        classifyNumber(-4);
-        classifyNumber(0);
+        printNumbersUpToN(5);
     }
 }
