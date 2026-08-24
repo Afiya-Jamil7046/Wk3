@@ -1,14 +1,17 @@
-public class VotingChecker {
-    static void checkVotingEligibility(int age) {
-        if (age >= 18) {
-            System.out.println("Eligible to vote");
+public class NumberClassifier {
+    static void classifyNumber(int number) {
+        if (number > 0) {
+            System.out.println("Positive");
+        } else if (number < 0) {
+            System.out.println("Negative");
         } else {
-            System.out.println("Not eligible to vote");
+            System.out.println("Zero");
         }
     }
 
     public static void main(String[] args) {
-        checkVotingEligibility(20);
-        checkVotingEligibility(16);
+        classifyNumber(15);
+        classifyNumber(-4);
+        classifyNumber(0);
     }
 }
