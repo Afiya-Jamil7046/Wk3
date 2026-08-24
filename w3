@@ -1,17 +1,14 @@
-public class PrimeChecker {
-    static void checkPrime(int number) {
-        boolean isPrime = true;
-        for (int i = 2; i <= number / 2; i++) {
-            if (number % i == 0) {
-                isPrime = false;
-                break;
+public class NumberPyramid {
+    static void printNumberPyramid(int n) {
+        for (int row = 1; row <= n; row++) {
+            for (int col = 1; col <= row; col++) {
+                System.out.print(row + " ");
             }
+            System.out.println();
         }
-        System.out.println(isPrime ? "Prime" : "Not Prime");
     }
 
     public static void main(String[] args) {
-        checkPrime(17);
-        checkPrime(18);
+        printNumberPyramid(4);
     }
 }
