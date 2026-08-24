@@ -1,20 +1,30 @@
-public class MultiplicationTableGenerator {
-    static void generateFirstValidTable(int[] candidates) {
-        for (int i = 0; i < candidates.length; i++) {
-            int num = candidates[i];
-            if (num < 1) {
-                System.out.println("Skipping invalid number: " + num);
-                continue;
-            }
+public class GuessNumberGame {
+    static void guessTheNumber(int secretNumber, int maxTries, int[] guesses) {
+        int tries = 0;
+        boolean guessed = false;
 
-            for (int j = 1; j <= 10; j++) {
-                System.out.println(num + " x " + j + " = " + (num * j));
+        while (tries < maxTries && !guessed) {
+            int guess = guesses[tries];
+
+            if (guess > secretNumber) {
+                System.out.println("Too high");
+            } else if (guess < secretNumber) {
+                System.out.println("Too low");
+            } else {
+                System.out.println("Correct! You guessed it");
+                guessed = true;
+                break;
             }
-            break;
+            tries++;
+        }
+
+        if (!guessed) {
+            System.out.println("Out of tries — the number was " + secretNumber);
         }
     }
 
     public static void main(String[] args) {
-        generateFirstValidTable(new int[]{-3, 0, 7, 9});
+        guessTheNumber(42, 4, new int[]{20, 60, 42});
+        guessTheNumber(42, 2, new int[]{10, 15});
     }
 }
