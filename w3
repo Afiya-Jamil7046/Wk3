@@ -1,14 +1,24 @@
-public class NumberPyramid {
-    static void printNumberPyramid(int n) {
-        for (int row = 1; row <= n; row++) {
-            for (int col = 1; col <= row; col++) {
-                System.out.print(row + " ");
+public class AtmPinRetry {
+    static void atmPinRetry(String correctPin, String[] attempts) {
+        int attemptIndex = 0;
+        boolean success = false;
+
+        while (attemptIndex < attempts.length && !success) {
+            if (attempts[attemptIndex].equals(correctPin)) {
+                success = true;
+                System.out.println("PIN accepted");
+                break;
             }
-            System.out.println();
+            attemptIndex++;
+        }
+
+        if (!success) {
+            System.out.println("Card blocked — too many incorrect attempts");
         }
     }
 
     public static void main(String[] args) {
-        printNumberPyramid(4);
+        atmPinRetry("4821", new String[]{"1111", "4821"});
+        atmPinRetry("4821", new String[]{"1111", "2222", "3333"});
     }
 }
