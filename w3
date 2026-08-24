@@ -1,20 +1,15 @@
-public class LoginSimulator {
-    static void simulateLogin(String correctCode, String[] attempts) {
-        boolean granted = false;
-        for (int i = 0; i < attempts.length; i++) {
-            if (attempts[i].equals(correctCode)) {
-                System.out.println("Access granted on attempt " + (i + 1));
-                granted = true;
-                break;
+public class SkipMultiples {
+    static void printSkippingMultiplesOfThree() {
+        for (int i = 1; i <= 20; i++) {
+            if (i % 3 == 0) {
+                continue;
             }
+            System.out.print(i + " ");
         }
-        if (!granted) {
-            System.out.println("Access denied — all attempts used");
-        }
+        System.out.println();
     }
 
     public static void main(String[] args) {
-        simulateLogin("1234", new String[]{"0000", "1234", "9999"});
-        simulateLogin("1234", new String[]{"1111", "2222", "3333"});
+        printSkippingMultiplesOfThree();
     }
 }
